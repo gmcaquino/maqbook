@@ -1,12 +1,12 @@
 {
 const P=[
- {t:"Ledgr",k:"ledgr",h:"a3f9c21",c:"Personal, financial budget app",y:"26",tag:"See where every dollar goes, without the clutter.",m:"money",
+ {t:"ledgr",k:"ledgr",h:"a3f9c21",c:"Personal, financial budget app",y:"26",tag:"See where every dollar goes, without the clutter.",m:"money",
   b:"Built because the budgeting apps I paid for were, ironically, part of my spending problem. Agents work its Jira board one ticket at a time, and I approve the ideas between questioning my purchases.",
   r:"Solo. Design, build, ship",s:"Plaid, Supabase, AWS Amplify, Jira, agents"},
  {t:"options-trader",k:"options-trader",h:"7c0e4b8",c:"Research, options trading agent",y:"26",tag:"A SPY options agent that has to earn trust before it trades.",m:"candles",
   b:"It doesn't touch real money until it survives paper trading. Research, not a money printer, no matter how nicely I ask.",
   r:"Solo. ML and backend",s:"Python, machine learning, paper trading"},
- {t:"Chess Day",k:"chess-day",h:"e51d7a2",c:"Personal, chess improvement platform",y:"26",tag:"Daily drills for openings, middlegames, and mates.",m:"knight",
+ {t:"chess-day",k:"chess-day",h:"e51d7a2",c:"Personal, chess improvement platform",y:"26",tag:"Daily drills for openings, middlegames, and mates.",m:"knight",
   b:"Stockfish in the browser, Lichess positions on tap, and one goal: break 1000 Elo before my next blunder.",
   r:"Solo. Design and build",s:"Svelte, Stockfish, Lichess data, AWS Amplify"},
  {t:"Agent Ecosystem",k:"agent-ecosystem",h:"b42f0d9",c:"Work and home, agentic workflows",y:"26",tag:"Agent workflows built to stay lean, focused, and clean on context.",m:"net",
@@ -14,24 +14,15 @@ const P=[
   r:"Design and engineering",s:"Agent definitions, skills, context management"}
 ];
 const N=[
- {d:"Post idea",h:"Letting agents work my Jira board, one ticket at a time",p:"How Ledgr gets built: the loop, the guardrails, and where I still step in."},
+ {d:"Post idea",h:"Letting agents work my Jira board, one ticket at a time",p:"How ledgr gets built: the loop, the guardrails, and where I still step in."},
  {d:"Post idea",h:"Making a trading agent earn trust before it trades",p:"What options-trader's paper-trading gates check and why most of the work lives there."},
  {d:"Post idea",h:"Keeping agents lean: tokens, context, and purity",p:"How I design agent workflows that stay focused, at work and at home."}
 ];
 const C=[
  {r:"Software Engineer",c:"Sysco",y:"Mar 2025 to now"},
- {r:"Independent builder",c:"Ledgr, options-trader, Chess Day",y:"2026"}
+ {r:"Independent builder",c:"ledgr, options-trader, chess-day",y:"2026"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
-function art(m,seed,n){
-  const r=rnd(seed*977+13),I="var(--ink)",A="var(--acc)";let g="";
-  if(m==="money"){const h=[70,110,90,150,120,190];h.forEach((v,i)=>{g+=`<rect x="${30+i*32}" y="${250-v}" width="22" height="${v}" rx="4" fill="${i===5?A:I}" opacity="${i===5?1:.75}"/>`});g+=`<path d="M24 252H226" stroke="${I}" stroke-width="1.4"/><text x="70" y="92" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="72" fill="${A}">$</text>`}
-  if(m==="candles"){let y=190;for(let i=0;i<12;i++){const d=(r()-.4)*40,o=y,c=Math.max(80,Math.min(240,y-d)),top=Math.min(o,c),bot=Math.max(o,c),x=22+i*17,up=c<o;g+=`<line x1="${x+5}" y1="${top-6-r()*14}" x2="${x+5}" y2="${bot+6+r()*14}" stroke="${I}" stroke-width="1.2"/><rect x="${x}" y="${top}" width="10" height="${Math.max(3,bot-top)}" fill="${up?A:I}" opacity="${up?1:.7}"/>`;y=c}}
-  if(m==="net"){const n=9,cx=120,cy=150,pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=70+r()*30;pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}pts.forEach(([x,y],i)=>{const [x2,y2]=pts[(i+1)%n];g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${I}" stroke-width="1.2" opacity=".5"/><line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${I}" stroke-width="1" opacity=".25"/>`});pts.forEach(([x,y])=>{g+=`<circle cx="${x}" cy="${y}" r="7" fill="${I}"/>`});g+=`<circle cx="${cx}" cy="${cy}" r="16" fill="${A}"/>`}
-  if(m==="knight"){for(let y=0;y<8;y++)for(let x=0;x<8;x++){if((x+y)%2)g+=`<rect x="${24+x*24}" y="${42+y*24}" width="24" height="24" fill="${I}" opacity=".12"/>`}g+=`<rect x="144" y="90" width="24" height="24" fill="${A}"/><text x="112" y="228" text-anchor="middle" font-family="Georgia,serif" font-size="160" fill="${I}">♞︎</text>`}
-  return `<svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}<text x="18" y="290" font-family="Inter Tight,sans-serif" font-size="13" fill="var(--mute)">${esc(n)}</text></svg>`;
-}
 {const tw=document.getElementById("tw"),W=["projects/ledgr","projects/options-trader","projects/chess-day","projects/agent-ecosystem","documents/resume","documents/about-me","documents/github","contacts/linkedin","contacts/github","contacts/email"];
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){tw.textContent=W[0]}else{let wi=0,ci=0,del=false;const tick=()=>{const w=W[wi];if(!del){ci++;tw.textContent=w.slice(0,ci);if(ci===w.length){del=true;return setTimeout(tick,1600)}return setTimeout(tick,70)}const nw=W[(wi+1)%W.length],f=w.split("/")[0],keep=nw.split("/")[0]===f?f.length+1:0;ci--;tw.textContent=w.slice(0,ci);if(ci<=keep){del=false;wi=(wi+1)%W.length;return setTimeout(tick,350)}setTimeout(tick,35)};setTimeout(tick,2600)}}
 const list=document.getElementById("list"),work=document.getElementById("work"),det=document.getElementById("detail"),others=["notes"].map(id=>document.getElementById(id)),ab=document.getElementById("about");
@@ -46,7 +37,7 @@ list.innerHTML=refRow('<span class="hd">HEAD -&gt; main</span><span>merge: ship 
 list.querySelectorAll(".gc").forEach(g=>g.addEventListener("click",()=>{location.hash="p"+g.dataset.i}));
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const route=()=>{const m=location.hash.match(/^#p(\d+)$/);const p=m&&P[+m[1]];
-  if(p){const i=+m[1];document.getElementById("dArt").innerHTML=art(p.m,i+1,`feat/${p.k}`);
+  if(p){const i=+m[1];
     document.getElementById("dC").textContent=`${p.h} · ${p.c}, 20${p.y}`;document.getElementById("dT").textContent=p.t;document.getElementById("dTag").textContent=p.tag;
     document.getElementById("dB").textContent=p.b;document.getElementById("dR").textContent=p.r;const ST={"ledgr":["APIs","Databases","AWS","Claude","Git"],"options-trader":["AI/ML","APIs","Databases","Claude","Git"],"chess-day":["APIs","AWS","Claude","Git"],"agent-ecosystem":["Claude","Copilot","Git","CI/CD"]},pm={};document.querySelectorAll("#stk .pill").forEach(x=>{pm[x.textContent.trim()]=x.outerHTML});document.getElementById("dS").innerHTML=(ST[p.k]||[]).map(n=>pm[n]||"").join("")||esc(p.s);
     work.hidden=true;others.forEach(o=>o.hidden=true);ab.hidden=true;det.hidden=false;document.querySelector(".hero").hidden=true;scrollTo(0,0);document.getElementById("backBtn").focus()}
@@ -80,9 +71,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 {const seg=document.getElementById("seg"),ind=document.getElementById("ind"),items=[...seg.querySelectorAll("a,.tnav")];let act=null;
 const go=el=>{if(!el||!el.offsetWidth){ind.style.opacity="0";return}ind.style.width=el.offsetWidth+"px";ind.style.transform=`translateX(${el.offsetLeft}px)`;ind.style.opacity="1"};
 const setAct=el=>{act=el;items.forEach(i=>i.classList.toggle("cur-on",i===el));go(el)};
-items.forEach(i=>{i.addEventListener("mouseenter",()=>go(i));i.addEventListener("focus",()=>go(i));i.addEventListener("click",()=>{if(i.hash)setAct(i)})});
-seg.addEventListener("mouseleave",()=>go(act));seg.addEventListener("focusout",e=>{if(!seg.contains(e.relatedTarget))go(act)});
+items.forEach(i=>i.addEventListener("click",()=>{if(i.hash)setAct(i)}));
 const secs=["work","notes","about"].map(id=>document.getElementById(id));
-const onScroll=()=>{const el=items.find(i=>i.hash===(location.hash==="#about"?"#about":"#work"));if(el!==act&&!seg.matches(":hover"))setAct(el)};addEventListener("hashchange",onScroll);
+const onScroll=()=>{const el=items.find(i=>i.hash===(location.hash==="#about"?"#about":"#work"));if(el!==act)setAct(el)};addEventListener("hashchange",onScroll);
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",()=>go(act));document.fonts&&document.fonts.ready.then(()=>go(act));onScroll()}
 }
