@@ -1,0 +1,8 @@
+# Keeps GitHub Actions pinned and current if workflows are added later.
+# The site itself has no package dependencies.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
