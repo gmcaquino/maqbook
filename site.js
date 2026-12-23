@@ -3,7 +3,7 @@ const P=[
  {t:"ledgr",k:"ledgr",h:"a3f9c21",c:"Personal, financial budget app",y:"26",tag:"See where every dollar goes, without the clutter.",m:"money",
   b:"Built because the budgeting apps I paid for were, ironically, part of my spending problem. Agents work its Jira board one ticket at a time, and I approve the ideas between questioning my purchases.",
   r:"Solo. Design, build, ship",s:"Plaid, Supabase, AWS Amplify, Jira, agents"},
- {t:"sell-me-this-pen",k:"sell-me-this-pen",h:"7c0e4b8",c:"Research, options trading agent",y:"26",tag:"An options trading agent.",m:"candles",
+ {t:"Wolf",k:"wolf",h:"7c0e4b8",c:"Research, options trading agent",y:"26",tag:"An options trading agent.",m:"candles",
   b:"It doesn't touch real money until it survives paper trading. Research, not a money printer, no matter how nicely I ask.",
   r:"Solo. ML and backend",s:"Python, machine learning, paper trading"},
  {t:"chess-day",k:"chess-day",h:"e51d7a2",c:"Personal, chess improvement platform",y:"26",tag:"Daily drills for openings, middlegames, and mates.",m:"knight",
@@ -15,15 +15,15 @@ const P=[
 ];
 const N=[
  {d:"Post idea",h:"Letting agents work my Jira board, one ticket at a time",p:"How ledgr gets built: the loop, the guardrails, and where I still step in."},
- {d:"Post idea",h:"Making a trading agent earn trust before it trades",p:"What sell-me-this-pen's paper-trading gates check and why most of the work lives there."},
+ {d:"Post idea",h:"Making a trading agent earn trust before it trades",p:"What Wolf's paper-trading gates check and why most of the work lives there."},
  {d:"Post idea",h:"Keeping agents lean: tokens, context, and purity",p:"How I design agent workflows that stay focused, at work and at home."}
 ];
 const C=[
  {r:"Software Engineer",c:"Sysco",y:"Mar 2025 to now"},
- {r:"Independent builder",c:"ledgr, sell-me-this-pen, chess-day",y:"2026"}
+ {r:"Independent builder",c:"ledgr, Wolf, chess-day",y:"2026"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-{const tw=document.getElementById("tw"),W=["projects/ledgr","projects/sell-me-this-pen","projects/chess-day","projects/alfred","documents/resume","documents/about-me","documents/github","contacts/linkedin","contacts/github","contacts/email"];
+{const tw=document.getElementById("tw"),W=["projects/ledgr","projects/wolf","projects/chess-day","projects/alfred","documents/resume","documents/about-me","documents/github","contacts/linkedin","contacts/github","contacts/email"];
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){tw.textContent=W[0]}else{let wi=0,ci=0,del=false;const tick=()=>{const w=W[wi];if(!del){ci++;tw.textContent=w.slice(0,ci);if(ci===w.length){del=true;return setTimeout(tick,1600)}return setTimeout(tick,70)}const nw=W[(wi+1)%W.length],f=w.split("/")[0],keep=nw.split("/")[0]===f?f.length+1:0;ci--;tw.textContent=w.slice(0,ci);if(ci<=keep){del=false;wi=(wi+1)%W.length;return setTimeout(tick,350)}setTimeout(tick,35)};setTimeout(tick,2600)}}
 const list=document.getElementById("list"),work=document.getElementById("work"),det=document.getElementById("detail"),others=["notes"].map(id=>document.getElementById(id)),ab=document.getElementById("about");
 document.getElementById("count").textContent=`${P.length} branches, 2026`;
@@ -39,7 +39,7 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const route=()=>{const m=location.hash.match(/^#p(\d+)$/);const p=m&&P[+m[1]];
   if(p){const i=+m[1];
     document.getElementById("dC").textContent=`${p.h} · ${p.c}, 20${p.y}`;document.getElementById("dT").textContent=p.t;document.getElementById("dTag").textContent=p.tag;
-    document.getElementById("dB").textContent=p.b;document.getElementById("dR").textContent=p.r;const ST={"ledgr":["APIs","Databases","AWS","Claude","Git"],"sell-me-this-pen":["AI/ML","APIs","Databases","Claude","Git"],"chess-day":["APIs","AWS","Claude","Git"],"alfred":["Claude","Copilot","Git","CI/CD"]},pm={};document.querySelectorAll("#stk .pill").forEach(x=>{pm[x.textContent.trim()]=x.outerHTML});document.getElementById("dS").innerHTML=(ST[p.k]||[]).map(n=>pm[n]||"").join("")||esc(p.s);
+    document.getElementById("dB").textContent=p.b;document.getElementById("dR").textContent=p.r;const ST={"ledgr":["APIs","Databases","AWS","Claude","Git"],"wolf":["AI/ML","APIs","Databases","Claude","Git"],"chess-day":["APIs","AWS","Claude","Git"],"alfred":["Claude","Copilot","Git","CI/CD"]},pm={};document.querySelectorAll("#stk .pill").forEach(x=>{pm[x.textContent.trim()]=x.outerHTML});document.getElementById("dS").innerHTML=(ST[p.k]||[]).map(n=>pm[n]||"").join("")||esc(p.s);
     work.hidden=true;others.forEach(o=>o.hidden=true);ab.hidden=true;det.hidden=false;document.querySelector(".hero").hidden=true;scrollTo(0,0);document.getElementById("backBtn").focus()}
   else if(location.hash==="#about"){work.hidden=true;others.forEach(o=>o.hidden=true);det.hidden=true;ab.hidden=false;document.querySelector(".hero").hidden=true;scrollTo(0,0)}
   else{const wasAb=!ab.hidden;work.hidden=false;others.forEach(o=>o.hidden=false);det.hidden=true;ab.hidden=true;document.querySelector(".hero").hidden=false;const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView());else if(wasAb)scrollTo(0,0)}};
